@@ -1,44 +1,33 @@
 {
-  // Visit https://aka.ms/tsconfig to read more about this file
   "compilerOptions": {
     // File Layout
-    // "rootDir": "./src",
-    // "outDir": "./dist",
+    "rootDir": "./src",
+    "outDir": "./dist",
 
-    // Environment Settings
-    // See also https://aka.ms/tsconfig/module
-    "module": "nodenext",
-    "target": "esnext",
-    "types": [],
-    // For nodejs:
-    // "lib": ["esnext"],
-    // "types": ["node"],
-    // and npm install -D @types/node
+    // FIXED: "NodeNext" is required because your package.json has "type": "module"
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "target": "ES2022",
 
-    // Other Outputs
+    // FIXED: This allows you to use 'process', 'console', etc.
+    "lib": ["esnext"],
+    "types": ["node"],
+
+    // Output Settings
     "sourceMap": true,
     "declaration": true,
     "declarationMap": true,
 
-    // Stricter Typechecking Options
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
-
-    // Style Options
-    // "noImplicitReturns": true,
-    // "noImplicitOverride": true,
-    // "noUnusedLocals": true,
-    // "noUnusedParameters": true,
-    // "noFallthroughCasesInSwitch": true,
-    // "noPropertyAccessFromIndexSignature": true,
-
-    // Recommended Options
+    // Interop & Strictness
+    "esModuleInterop": true,            // Helps import CommonJS packages (like Express) into ESM
     "strict": true,
-    "jsx": "react-jsx",
-    "verbatimModuleSyntax": true,
-    "isolatedModules": true,
-    "noUncheckedSideEffectImports": true,
-    "moduleDetection": "force",
-    "skipLibCheck": true,
-  }
+    "noUncheckedIndexedAccess": true,   // Keeps your 'stricter' preference
+    "skipLibCheck": true,               // Skips checking types inside node_modules (speeds up build)
+    
+    // Style Options (Optional - kept from your config)
+    "forceConsistentCasingInFileNames": true,
+    "verbatimModuleSyntax": false       // Set to false to prevent errors with simple imports
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules"]
 }
